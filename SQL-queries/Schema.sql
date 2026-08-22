@@ -31,3 +31,24 @@ Effect VARCHAR(MAX) NULL,
 
 CONSTRAINT UQ_Cards_Set_Sequence UNIQUE (SetId, SequenceNumber)
 )
+
+ALTER TABLE Cards
+ADD Rarity VARCHAR(25) NOT NULL,
+    IsFoil BIT NOT NULL DEFAULT 0,
+    IsAltArt BIT NOT NULL DEFAULT 0,
+    IsSigned BIT NOT NULL DEFAULT 0,
+    VariantSuffix VARCHAR(5) NULL
+
+ALTER TABLE Cards
+    DROP CONSTRAINT UQ_Cards_Set_Sequence;
+
+ALTER TABLE Cards
+    DROP CONSTRAINT DF__Cards__IsFoil__5AEE82B9;
+
+ALTER TABLE Cards
+DROP COLUMN IsFoil;
+
+ALTER TABLE Cards
+    ADD CONSTRAINT UQ_Cards_Set_Sequence_Variant UNIQUE (SetId, SequenceNumber, VariantSuffix);
+
+EXEC sp_rename 'Sets.[Sets.SetName]', 'SetName', 'COLUMN';
