@@ -52,3 +52,10 @@ ALTER TABLE Cards
     ADD CONSTRAINT UQ_Cards_Set_Sequence_Variant UNIQUE (SetId, SequenceNumber, VariantSuffix);
 
 EXEC sp_rename 'Sets.[Sets.SetName]', 'SetName', 'COLUMN';
+
+CREATE TABLE CollectionEntries
+(
+    CardId INT PRIMARY KEY FOREIGN KEY REFERENCES Cards(CardId),
+    Quantity INT NOT NULL DEFAULT 0,
+    FoilQuantity INT NOT NULL DEFAULT 0
+)
